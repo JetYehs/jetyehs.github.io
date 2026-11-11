@@ -16,11 +16,13 @@ document.addEventListener("DOMContentLoaded", () => {
    const progressIndicator = getById("progress");
    const updateProgress = () => {
       if (!progressIndicator) return;
-      const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
-      const scrollPercentage = Math.round((scrollTop * 100) / (scrollHeight - clientHeight)) || 0;
-      progressIndicator.style.background = `conic-gradient(#A61414 ${scrollPercentage}%, #3D3D3D ${scrollPercentage}%)`;
+      const { scrollTop, scrollHeight, clientHeight } = document.scrollingElement || document.documentElement;
+      const scrollableHeight = scrollHeight - clientHeight;
+      const scrollPercentage = scrollableHeight > 0 ? Math.round((scrollTop * 100) / scrollableHeight) : 0;
+      progressIndicator.style.setProperty("--scroll-progress", `${scrollPercentage}%`);
    };
-   window.addEventListener("scroll", updateProgress);
+   window.addEventListener("scroll", updateProgress, { passive: true });
+   window.addEventListener("resize", updateProgress, { passive: true });
    updateProgress();
 
    const categoryButtons = querySelectorAll(".selectable");
