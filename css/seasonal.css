@@ -108,7 +108,10 @@ body.christmas-theme .settings-content {
    backdrop-filter: blur(2px);
 }
 
+/* The logo is taller than it is wide, so force a square box (fitting the whole image inside) to keep the background a circle */
 body.christmas-theme .left-col img {
+   aspect-ratio: 1 / 1;
+   object-fit: contain;
    border-radius: 50%;
    background-color: rgba(0, 0, 0, 0.5);
 }

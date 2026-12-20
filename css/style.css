@@ -122,9 +122,69 @@ body {
       width 0.3s ease;
 }
 
+.sidebar-toggle,
+.sidebar-backdrop {
+   display: none;
+}
+
 @media (max-width: 768px) {
    .sidebar {
-      display: none;
+      z-index: 1000;
+      width: 240px;
+      max-width: 80vw;
+      overflow-y: auto;
+      background: rgba(24, 24, 24, 0.95);
+      transform: translateX(-100%);
+      visibility: hidden;
+      transition:
+         transform 0.3s ease,
+         visibility 0.3s;
+   }
+
+   body.sidebar-open .sidebar {
+      transform: translateX(0);
+      visibility: visible;
+   }
+
+   .sidebar-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 1001;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: rgba(24, 24, 24, 0.85);
+      backdrop-filter: blur(2.5px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+   }
+
+   .sidebar-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+   }
+
+   body.sidebar-open .sidebar-backdrop {
+      opacity: 1;
+      pointer-events: auto;
+   }
+
+   body.sidebar-open {
+      overflow: hidden;
    }
 
    .main_content {

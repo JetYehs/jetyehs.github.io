@@ -7,7 +7,7 @@
 
 const games = [
    {
-      name: "Fiday Night Funkin' VS Agoti",
+      name: "Friday Night Funkin' VS Agoti",
       img: "assets/cover-art/friday-night-funkin-vs-agoti.jpg",
       link: "/pages/player.html?src=/friday-night-funkin",
       classes: "all new",
@@ -155,19 +155,19 @@ const games = [
    {
       name: "Bloons Tower Defense 1",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=bloonstd1.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dbloonstd1.swf",
       classes: "all flash",
    },
    {
       name: "Bloons Tower Defense 2",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=bloonstd2.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dbloonstd2.swf",
       classes: "all flash",
    },
    {
       name: "Bloxorz",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=bloxorz.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dbloxorz.swf",
       classes: "all flash",
    },
    {
@@ -185,25 +185,25 @@ const games = [
    {
       name: "Bounce Back",
       img: "assets/place-holder.jpg",
-      link: "games/bounce-back/",
+      link: "/pages/player.html?src=/games/bounce-back/",
       classes: "all",
    },
    {
       name: "Boxing Random",
       img: "assets/place-holder.jpg",
-      link: "/games/boxing-random/",
+      link: "/pages/player.html?src=/games/boxing-random/",
       classes: "all multi",
    },
    {
       name: "Bullet Bill",
       img: "assets/cover-art/bullet-bill.jpg",
-      link: "games/flash/?swf=bulletbill.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dbulletbill.swf",
       classes: "all flash",
    },
    {
       name: "Cell Machine",
       img: "assets/place-holder.jpg",
-      link: "games/cell-machine/",
+      link: "/pages/player.html?src=/games/cell-machine/",
       classes: "all",
    },
    {
@@ -216,7 +216,7 @@ const games = [
    {
       name: "Choppy Orc",
       img: "assets/place-holder.jpg",
-      link: "games/choppyorc/docs/",
+      link: "/pages/player.html?src=/games/choppyorc/docs/",
       classes: "all edd",
    },
    {
@@ -229,13 +229,13 @@ const games = [
    {
       name: "CircloO",
       img: "assets/place-holder.jpg",
-      link: "/games/circloo/",
+      link: "/pages/player.html?src=/games/circloo/",
       classes: "all",
    },
    {
       name: "Clicker Heroes",
       img: "assets/place-holder.jpg",
-      link: "/games/clickerheroes/",
+      link: "/pages/player.html?src=/games/clickerheroes/",
       classes: "all  ",
    },
    {
@@ -248,7 +248,7 @@ const games = [
    {
       name: "Craftmine",
       img: "assets/place-holder.jpg",
-      link: "games/craftmine/",
+      link: "/pages/player.html?src=/games/craftmine/",
       classes: "all",
    },
    {
@@ -317,31 +317,31 @@ const games = [
    {
       name: "Cube Field",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=cubefield.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dcubefield.swf",
       classes: "all flash",
    },
    {
       name: "Cut The Rope",
       img: "assets/place-holder.jpg",
-      link: "games/ctr/",
+      link: "/pages/player.html?src=/games/ctr/",
       classes: "all",
    },
    {
       name: "Cut The Rope Holiday Gift",
       img: "assets/place-holder.jpg",
-      link: "games/ctr-holiday/",
+      link: "/pages/player.html?src=/games/ctr-holiday/",
       classes: "all",
    },
    {
       name: "Cut The Rope Time Travel",
       img: "assets/place-holder.jpg",
-      link: "games/ctr-tr/",
+      link: "/pages/player.html?src=/games/ctr-tr/",
       classes: "all",
    },
    {
       name: "Death Run 3D",
       img: "assets/place-holder.jpg",
-      link: "games/death-run-3d/",
+      link: "/pages/player.html?src=/games/death-run-3d/",
       classes: "all",
    },
    {
@@ -389,7 +389,7 @@ const games = [
    {
       name: "Doodle Jump",
       img: "assets/place-holder.jpg",
-      link: "games/doodle-jump/",
+      link: "/pages/player.html?src=/games/doodle-jump/",
       classes: "all",
    },
    {
@@ -413,7 +413,7 @@ const games = [
    {
       name: "Draw The Hill",
       img: "assets/place-holder.jpg",
-      link: "games/draw-the-hill/",
+      link: "/pages/player.html?src=/games/draw-the-hill/",
       classes: "all",
    },
    {
@@ -425,25 +425,25 @@ const games = [
    {
       name: "Duck Life",
       img: "assets/cover-art/duck-life.jpg",
-      link: "games/flash/?swf=ducklife.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dducklife.swf",
       classes: "all flash",
    },
    {
       name: "Duck Life 2",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=ducklife2.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dducklife2.swf",
       classes: "all flash",
    },
    {
       name: "Duck Life 3",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=ducklife3.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dducklife3.swf",
       classes: "all flash",
    },
    {
       name: "Duck Life 4",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=ducklife4.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dducklife4.swf",
       classes: "all flash",
    },
    {
@@ -473,19 +473,19 @@ const games = [
    {
       name: "Edge Not Found",
       img: "assets/place-holder.jpg",
-      link: "games/edgenotfound/",
+      link: "/pages/player.html?src=/games/edgenotfound/",
       classes: "all",
    },
    {
       name: "Escaping the Prison",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=escapingtheprison.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Descapingtheprison.swf",
       classes: "all flash",
    },
    {
       name: "Evil Glitch",
       img: "assets/place-holder.jpg",
-      link: "games/evilglitch/",
+      link: "/pages/player.html?src=/games/evilglitch/",
       classes: "all",
    },
    {
@@ -503,7 +503,7 @@ const games = [
    {
       name: "Factory Balls",
       img: "assets/place-holder.jpg",
-      link: "games/factoryballs/",
+      link: "/pages/player.html?src=/games/factoryballs/",
       classes: "all",
    },
    {
@@ -587,43 +587,43 @@ const games = [
    {
       name: "fireboy watergirl 1",
       img: "assets/place-holder.jpg",
-      link: "games/fbwg/",
+      link: "/pages/player.html?src=/games/fbwg/",
       classes: "all",
    },
    {
       name: "fireboy watergirl 2",
       img: "assets/place-holder.jpg",
-      link: "games/fbwg2/",
+      link: "/pages/player.html?src=/games/fbwg2/",
       classes: "all",
    },
    {
       name: "fireboy watergirl 3",
       img: "assets/place-holder.jpg",
-      link: "games/fbwg3/",
+      link: "/pages/player.html?src=/games/fbwg3/",
       classes: "all",
    },
    {
       name: "fireboy watergirl 4",
       img: "assets/place-holder.jpg",
-      link: "games/fbwg4/",
+      link: "/pages/player.html?src=/games/fbwg4/",
       classes: "all",
    },
    {
       name: "Flappy Bird",
       img: "assets/place-holder.jpg",
-      link: "games/flappybird/",
+      link: "/pages/player.html?src=/games/flappybird/",
       classes: "all",
    },
    {
       name: "Flappy Squidward",
       img: "assets/place-holder.jpg",
-      link: "games/flappySquidward/",
+      link: "/pages/player.html?src=/games/flappySquidward/",
       classes: "all",
    },
    {
       name: "Friendly Fire",
       img: "assets/place-holder.jpg",
-      link: "/games/friendlyfire/",
+      link: "/pages/player.html?src=/games/friendlyfire/",
       classes: "all  ",
    },
    {
@@ -653,7 +653,7 @@ const games = [
    {
       name: "Funny Shooter 2",
       img: "assets/place-holder.jpg",
-      link: "/games/funnyshooter2/",
+      link: "/pages/player.html?src=/games/funnyshooter2/",
       classes: "all  ",
    },
    {
@@ -671,7 +671,7 @@ const games = [
    {
       name: "Game Inside A Game",
       img: "assets/place-holder.jpg",
-      link: "games/game-inside/",
+      link: "/pages/player.html?src=/games/game-inside/",
       classes: "all",
    },
    {
@@ -701,7 +701,7 @@ const games = [
    {
       name: "Getaway Shooter",
       img: "assets/place-holder.jpg",
-      link: "games/getaway-shootout/",
+      link: "/pages/player.html?src=/games/getaway-shootout/",
       classes: "all multi",
    },
    {
@@ -713,13 +713,13 @@ const games = [
    {
       name: "Google Snake",
       img: "assets/place-holder.jpg",
-      link: "games/google-snake/",
+      link: "/pages/player.html?src=/games/google-snake/",
       classes: "all",
    },
    {
       name: "Google Solitaire",
       img: "assets/place-holder.jpg",
-      link: "/games/google-solitaire/",
+      link: "/pages/player.html?src=/games/google-solitaire/",
       classes: "all  ",
    },
    {
@@ -731,7 +731,7 @@ const games = [
    {
       name: "GunBlood",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=gunblood.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dgunblood.swf",
       classes: "all flash",
    },
    {
@@ -761,49 +761,49 @@ const games = [
    {
       name: "Hobo 1",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=hobo.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dhobo.swf",
       classes: "all flash",
    },
    {
       name: "Hobo 2: Prison Brawl",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=hobo2.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dhobo2.swf",
       classes: "all flash",
    },
    {
       name: "Hobo 3: Wanted",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=hobo3.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dhobo3.swf",
       classes: "all flash",
    },
    {
       name: "Hobo 4: Total War",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=hobo4.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dhobo4.swf",
       classes: "all flash",
    },
    {
       name: "Hobo 5: Space Brawl",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=hobo5.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dhobo5.swf",
       classes: "all flash",
    },
    {
       name: "Hobo 6: Hell",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=hobo6.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dhobo6.swf",
       classes: "all flash",
    },
    {
       name: "Hobo 7: Heaven",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=hobo7.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dhobo7.swf",
       classes: "all flash",
    },
    {
       name: "Idle Breakout",
       img: "assets/place-holder.jpg",
-      link: "games/idle-breakout/",
+      link: "/pages/player.html?src=/games/idle-breakout/",
       classes: "all",
    },
    {
@@ -827,7 +827,7 @@ const games = [
    {
       name: "Jelly Mario",
       img: "assets/place-holder.jpg",
-      link: "games/jelly-mario/jellymar/",
+      link: "/pages/player.html?src=/games/jelly-mario/jellymar/",
       classes: "all",
    },
    {
@@ -941,13 +941,13 @@ const games = [
    {
       name: "Madalin Stunt Cars",
       img: "assets/place-holder.jpg",
-      link: "games/madalin-cars-multiplayer/",
+      link: "/pages/player.html?src=/games/madalin-cars-multiplayer/",
       classes: "all",
    },
    {
       name: "Mario Kart",
       img: "assets/place-holder.jpg",
-      link: "games/gba/launcher.html#mariokart",
+      link: "/pages/player.html?src=/games/gba/launcher.html%23mariokart",
       classes: "all gba",
    },
    {
@@ -1067,37 +1067,37 @@ const games = [
    {
       name: "Miami Shark",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=miamishark.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dmiamishark.swf",
       classes: "all flash",
    },
    {
       name: "Mindustry",
       img: "assets/place-holder.jpg",
-      link: "games/mindustry/",
+      link: "/pages/player.html?src=/games/mindustry/",
       classes: "all",
    },
    {
       name: "Minecraft 1.8.8",
       img: "assets/cover-art/minecraft.jpg",
-      link: "minecraft/",
+      link: "/pages/player.html?src=/minecraft/",
       classes: "all multi",
    },
    {
       name: "Minecraft Classic",
       img: "assets/place-holder.jpg",
-      link: "games/mc-classic/",
+      link: "/pages/player.html?src=/games/mc-classic/",
       classes: "all",
    },
    {
       name: "Minekhan",
       img: "assets/place-holder.jpg",
-      link: "games/minekhan/",
+      link: "/pages/player.html?src=/games/minekhan/",
       classes: "all",
    },
    {
       name: "Mini Putt",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=miniputt.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dminiputt.swf",
       classes: "all flash",
    },
    {
@@ -1127,31 +1127,31 @@ const games = [
    {
       name: "Moto X3M",
       img: "assets/place-holder.jpg",
-      link: "games/motox3m/",
+      link: "/pages/player.html?src=/games/motox3m/",
       classes: "all",
    },
    {
       name: "Moto X3M Pool Party",
       img: "assets/place-holder.jpg",
-      link: "games/motox3m-pool/",
+      link: "/pages/player.html?src=/games/motox3m-pool/",
       classes: "all",
    },
    {
       name: "Moto X3M Spooky Land",
       img: "assets/place-holder.jpg",
-      link: "games/motox3m-spooky/",
+      link: "/pages/player.html?src=/games/motox3m-spooky/",
       classes: "all",
    },
    {
       name: "Moto X3M Winter",
       img: "assets/place-holder.jpg",
-      link: "games/motox3m-winter/",
+      link: "/pages/player.html?src=/games/motox3m-winter/",
       classes: "all",
    },
    {
       name: "Ms Pacman",
       img: "assets/place-holder.jpg",
-      link: "games/pacman/",
+      link: "/pages/player.html?src=/games/pacman/",
       classes: "all",
    },
    {
@@ -1223,13 +1223,13 @@ const games = [
    {
       name: "Papa's Pizzeria",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=papaspizzeria.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dpapaspizzeria.swf",
       classes: "all flash",
    },
    {
       name: "Paper.io 2",
       img: "assets/place-holder.jpg",
-      link: "games/paperio2/",
+      link: "/pages/player.html?src=/games/paperio2/",
       classes: "all",
    },
    {
@@ -1325,7 +1325,7 @@ const games = [
    {
       name: "Pushback",
       img: "assets/place-holder.jpg",
-      link: "games/pushback/",
+      link: "/pages/player.html?src=/games/pushback/",
       classes: "all",
    },
    {
@@ -1349,13 +1349,13 @@ const games = [
    {
       name: "Retro Bowl",
       img: "assets/place-holder.jpg",
-      link: "/games/retro-bowl/",
+      link: "/pages/player.html?src=/games/retro-bowl/",
       classes: "  all",
    },
    {
       name: "Rooftop Snipers",
       img: "assets/place-holder.jpg",
-      link: "games/rooftop-snipers/",
+      link: "/pages/player.html?src=/games/rooftop-snipers/",
       classes: "all multi",
    },
    {
@@ -1373,7 +1373,7 @@ const games = [
    {
       name: "Run 3",
       img: "assets/place-holder.jpg",
-      link: "run3/",
+      link: "/pages/player.html?src=/run3/",
       classes: "all",
    },
    {
@@ -1385,7 +1385,7 @@ const games = [
    {
       name: "Sans Fight",
       img: "assets/place-holder.jpg",
-      link: "games/sans-fight/",
+      link: "/pages/player.html?src=/games/sans-fight/",
       classes: "all",
    },
    {
@@ -1415,7 +1415,7 @@ const games = [
    {
       name: "Slope",
       img: "assets/place-holder.jpg",
-      link: "games/slope/",
+      link: "/pages/player.html?src=/games/slope/",
       classes: "all",
    },
    {
@@ -1427,13 +1427,13 @@ const games = [
    {
       name: "Soccer Random",
       img: "assets/place-holder.jpg",
-      link: "/games/soccer-random/",
+      link: "/pages/player.html?src=/games/soccer-random/",
       classes: "all multi",
    },
    {
       name: "Soldier Legend",
       img: "assets/place-holder.jpg",
-      link: "games/soldier-legend/",
+      link: "/pages/player.html?src=/games/soldier-legend/",
       classes: "all",
    },
    {
@@ -1469,13 +1469,13 @@ const games = [
    {
       name: "Sort The Court",
       img: "assets/place-holder.jpg",
-      link: "games/sort-the-court/",
+      link: "/pages/player.html?src=/games/sort-the-court/",
       classes: "all",
    },
    {
       name: "Spelunky",
       img: "assets/place-holder.jpg",
-      link: "spelunky/",
+      link: "/pages/player.html?src=/spelunky/",
       classes: "all",
    },
    {
@@ -1499,7 +1499,7 @@ const games = [
    {
       name: "Stealing the Diamond",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=stealingthediamond.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dstealingthediamond.swf",
       classes: "all flash",
    },
    {
@@ -1511,25 +1511,25 @@ const games = [
    {
       name: "Stick Slasher",
       img: "assets/place-holder.jpg",
-      link: "games/stickslasher/",
+      link: "/pages/player.html?src=/games/stickslasher/",
       classes: "all",
    },
    {
       name: "Subway Surfers",
       img: "assets/place-holder.jpg",
-      link: "games/subway-surfers/",
+      link: "/pages/player.html?src=/games/subway-surfers/",
       classes: "all",
    },
    {
       name: "Super Mario 64",
       img: "assets/place-holder.jpg",
-      link: "games/sm64/",
+      link: "/pages/player.html?src=/games/sm64/",
       classes: "all",
    },
    {
       name: "Super Mario Bros",
       img: "assets/place-holder.jpg",
-      link: "games/full-screen-mario/",
+      link: "/pages/player.html?src=/games/full-screen-mario/",
       classes: "all",
    },
    {
@@ -1547,7 +1547,7 @@ const games = [
    {
       name: "Superhot Prototype",
       img: "assets/place-holder.jpg",
-      link: "games/superhot/",
+      link: "/pages/player.html?src=/games/superhot/",
       classes: "all",
    },
    {
@@ -1589,7 +1589,7 @@ const games = [
    {
       name: "Swerve",
       img: "assets/place-holder.jpg",
-      link: "games/swerve/",
+      link: "/pages/player.html?src=/games/swerve/",
       classes: "all",
    },
    {
@@ -1607,31 +1607,31 @@ const games = [
    {
       name: "Tank Trouble 2",
       img: "assets/place-holder.jpg",
-      link: "games/tank-trouble-2/",
+      link: "/pages/player.html?src=/games/tank-trouble-2/",
       classes: "all multi",
    },
    {
       name: "Tanuki Sunset",
       img: "assets/place-holder.jpg",
-      link: "games/tanuki-sunset/",
+      link: "/pages/player.html?src=/games/tanuki-sunset/",
       classes: "all",
    },
    {
       name: "Temple Run 2",
       img: "assets/place-holder.jpg",
-      link: "games/temple-run-2/",
+      link: "/pages/player.html?src=/games/temple-run-2/",
       classes: "all",
    },
    {
       name: "Tetra Legends",
       img: "assets/place-holder.jpg",
-      link: "games/tetra-legends/",
+      link: "/pages/player.html?src=/games/tetra-legends/",
       classes: "all",
    },
    {
       name: "Tetris",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=tetris.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dtetris.swf",
       classes: "all flash",
    },
    {
@@ -1661,19 +1661,19 @@ const games = [
    {
       name: "The Worlds Hardest Game",
       img: "assets/place-holder.jpg",
-      link: "games/worlds-hardest-game/",
+      link: "/pages/player.html?src=/games/worlds-hardest-game/",
       classes: "all",
    },
    {
       name: "The Worlds Hardest Game 2",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=worldshardestgame2.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dworldshardestgame2.swf",
       classes: "all flash",
    },
    {
       name: "There Is No Game",
       img: "assets/place-holder.jpg",
-      link: "games/there-is-no-game/",
+      link: "/pages/player.html?src=/games/there-is-no-game/",
       classes: "all",
    },
    {
@@ -1709,7 +1709,7 @@ const games = [
    {
       name: "Tiny Fishing",
       img: "assets/place-holder.jpg",
-      link: "games/tinyfishing/",
+      link: "/pages/player.html?src=/games/tinyfishing/",
       classes: "all",
    },
    {
@@ -1721,19 +1721,19 @@ const games = [
    {
       name: "Toss The Turtle",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=tosstheturtle.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dtosstheturtle.swf",
       classes: "all flash",
    },
    {
       name: "Townscaper",
       img: "assets/place-holder.jpg",
-      link: "games/townscaper/",
+      link: "/pages/player.html?src=/games/townscaper/",
       classes: "all",
    },
    {
       name: "Tube Jumpers",
       img: "assets/place-holder.jpg",
-      link: "games/tube-jumpers/",
+      link: "/pages/player.html?src=/games/tube-jumpers/",
       classes: "all multi",
    },
    {
@@ -1757,7 +1757,7 @@ const games = [
    {
       name: "Unfair Mario",
       img: "assets/place-holder.jpg",
-      link: "games/flash/?swf=unfairmario.swf",
+      link: "/pages/player.html?src=/games/flash/%3Fswf%3Dunfairmario.swf",
       classes: "all flash",
    },
    {
@@ -1769,37 +1769,37 @@ const games = [
    {
       name: "Vex 3",
       img: "assets/place-holder.jpg",
-      link: "games/vex3/",
+      link: "/pages/player.html?src=/games/vex3/",
       classes: "all",
    },
    {
       name: "Vex 4",
       img: "assets/place-holder.jpg",
-      link: "games/vex4/",
+      link: "/pages/player.html?src=/games/vex4/",
       classes: "all",
    },
    {
       name: "Vex 5",
       img: "assets/place-holder.jpg",
-      link: "games/vex5/",
+      link: "/pages/player.html?src=/games/vex5/",
       classes: "all",
    },
    {
       name: "Vex 6",
       img: "assets/place-holder.jpg",
-      link: "games/vex6/",
+      link: "/pages/player.html?src=/games/vex6/",
       classes: "all",
    },
    {
       name: "Vex 7",
       img: "assets/place-holder.jpg",
-      link: "games/vex7/",
+      link: "/pages/player.html?src=/games/vex7/",
       classes: "all  ",
    },
    {
       name: "Volley Random",
       img: "assets/place-holder.jpg",
-      link: "/games/volley-random/",
+      link: "/pages/player.html?src=/games/volley-random/",
       classes: "all multi",
    },
    {
@@ -1817,13 +1817,13 @@ const games = [
    {
       name: "Winter Falling",
       img: "assets/place-holder.jpg",
-      link: "/games/winter-falling/",
+      link: "/pages/player.html?src=/games/winter-falling/",
       classes: "all  ",
    },
    {
       name: "Wordle+",
       img: "assets/place-holder.jpg",
-      link: "games/wordle/",
+      link: "/pages/player.html?src=/games/wordle/",
       classes: "all",
    },
    {
