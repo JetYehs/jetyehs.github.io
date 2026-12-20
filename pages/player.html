@@ -72,7 +72,7 @@
       <script>
          const params = new URLSearchParams(window.location.search);
          const gameUrl = decodeURIComponent(params.get("src") || "");
-         // Only allow same-site paths, so links like ?src=javascript:... can't run code here
+         // This only accepts paths on this site, so links like ?src=javascript:... can't run code here
          const isSafe = gameUrl.startsWith("/") && !gameUrl.startsWith("//") && !gameUrl.startsWith("/\\");
 
          const iframe = document.getElementById("game-frame");

@@ -68,7 +68,7 @@
 }
 
 @media (max-width: 768px) {
-   /* Keep the quote clear of the fixed menu button */
+   /* This pads the quote bar so its text stays clear of the fixed menu button */
    .alert {
       padding-right: 68px;
    }

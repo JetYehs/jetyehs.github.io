@@ -1,10 +1,7 @@
+/* This makes each box fill its grid cell, which gameGrid.css caps at 300px */
 .settings-column {
-   float: left;
-   width: 25%;
-   display: table-cell;
-   flex-direction: column;
-   align-items: center;
-   margin: 10px;
+   width: 100%;
+   margin: 10px 0;
 }
 
 .settings-content {
@@ -102,4 +99,26 @@ label[for="christmas-theme-toggle"]::before {
 #gc-disguise-toggle:focus + label::before,
 #christmas-theme-toggle:focus + label::before {
    outline: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 768px) {
+   /* This stacks the boxes in a single full-width column on phones */
+   .main {
+      padding: 0 12px;
+   }
+
+   .row {
+      grid-template-columns: 1fr;
+   }
+
+   .row > .settings-column {
+      max-width: none;
+      justify-self: stretch;
+      margin: 4px 0;
+   }
+
+   .settings-content {
+      max-width: none;
+      padding: 14px 12px;
+   }
 }

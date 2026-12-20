@@ -240,6 +240,7 @@ body {
 @media (max-width: 480px) {
    .title {
       text-align: center;
+      font-size: 44px;
       line-height: 1.2;
       padding: 0 10px;
    }

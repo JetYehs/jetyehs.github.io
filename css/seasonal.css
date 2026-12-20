@@ -108,26 +108,12 @@ body.christmas-theme .settings-content {
    backdrop-filter: blur(2px);
 }
 
-/* The logo is taller than it is wide, so force a square box (fitting the whole image inside) to keep the background a circle */
+/* This keeps the logo in a square box with the whole image fitted inside, so the background is a circle even though the logo is taller than it is wide */
 body.christmas-theme .left-col img {
    aspect-ratio: 1 / 1;
    object-fit: contain;
    border-radius: 50%;
    background-color: rgba(0, 0, 0, 0.5);
-}
-
-@keyframes bounce {
-   0%,
-   100% {
-      transform: translateY(0);
-   }
-   50% {
-      transform: translateY(-10px);
-   }
-}
-
-body.christmas-theme .left-col img {
-   animation: bounce 2s infinite;
 }
 
 body.christmas-theme .search-bar input[type="text"] {

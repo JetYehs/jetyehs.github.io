@@ -4,11 +4,13 @@
 
 .row {
    display: grid;
-   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
    gap: 3px;
 }
 
+/* This gives every tile the same width, so long game titles don't make some tiles wider than others */
 .row > * {
+   width: 100%;
    max-width: 300px;
    justify-self: center;
 }
@@ -32,7 +34,11 @@
 }
 
 .content img {
-   height: 180px;
+   display: block;
+   width: 100%;
+   height: auto;
+   aspect-ratio: 3 / 2;
+   object-fit: cover;
 }
 
 .content h4 {

@@ -13,6 +13,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
    getById("go-to-top-button")?.addEventListener("click", () => window.scroll({ top: 0, behavior: "smooth" }));
 
+   // This shortens the heading to "Jet Yeh's" whenever the full title would wrap onto a second line
+   const title = document.querySelector(".info .title");
+   if (title) {
+      const fullTitle = title.textContent;
+      const fitTitle = () => {
+         title.textContent = fullTitle;
+         const wraps = title.getBoundingClientRect().height > parseFloat(getComputedStyle(title).lineHeight) * 1.5;
+         title.textContent = wraps ? "Jet Yeh's" : fullTitle;
+      };
+      window.addEventListener("resize", fitTitle, { passive: true });
+      document.fonts?.ready.then(fitTitle);
+      fitTitle();
+   }
+
    const progressIndicator = getById("progress");
    const updateProgress = () => {
       if (!progressIndicator) return;
