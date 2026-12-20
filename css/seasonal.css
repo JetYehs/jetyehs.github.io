@@ -88,6 +88,14 @@ body.christmas-theme #navbar {
    backdrop-filter: blur(2.5px);
 }
 
+body.christmas-theme .random-game-button {
+   background: rgba(57, 100, 255, 0.5);
+}
+
+body.christmas-theme .random-game-button:hover {
+   background-color: rgba(0, 8, 38, 0.5);
+}
+
 body.christmas-theme .selectButton:hover {
    border: none;
    background-color: rgba(0, 8, 38, 0.5);

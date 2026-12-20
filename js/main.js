@@ -40,7 +40,8 @@ document.addEventListener("DOMContentLoaded", () => {
    updateProgress();
 
    const categoryButtons = querySelectorAll(".selectable");
-   const gameElements = querySelectorAll(".gameDiv");
+   // This looks the tiles up on each use, since the grid is built after the game list loads
+   const gameElements = () => querySelectorAll(".gameDiv");
    let selectedCategory = "all";
 
    window.switchGame = (category) => {
@@ -50,16 +51,26 @@ document.addEventListener("DOMContentLoaded", () => {
          button.classList.toggle("selectedButton", isMatch);
          button.classList.toggle("selectButton", !isMatch);
       });
-      gameElements.forEach((game) => (game.style.display = selectedCategory === "all" || game.classList.contains(selectedCategory) ? "" : "none"));
+      gameElements().forEach((game) => (game.style.display = selectedCategory === "all" || game.classList.contains(selectedCategory) ? "" : "none"));
    };
 
    window.searchFunction = () => {
       const searchFilter = (getById("myinput")?.value || "").trim().toUpperCase();
-      gameElements.forEach((game) => {
+      gameElements().forEach((game) => {
          const gameName = (game.getAttribute("name") || "").toUpperCase();
          game.style.display = gameName.includes(searchFilter) && (selectedCategory === "all" || game.classList.contains(selectedCategory)) ? "" : "none";
       });
    };
+
+   // This builds the game grid, then applies any search or filter chosen while the list was loading
+   const gameContainer = getById("game-container");
+   if (gameContainer) renderGames(gameContainer).then(window.searchFunction);
+
+   // This opens a random game from the Random Game button under the title
+   getById("random-game-button")?.addEventListener("click", async () => {
+      await gamesLoaded;
+      location.href = randomGame().link;
+   });
 
    const [audioPlayer, playPauseIcon] = [getById("mySong"), getById("icon")];
    if (audioPlayer && playPauseIcon) {

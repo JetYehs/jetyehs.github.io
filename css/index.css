@@ -183,3 +183,25 @@ h4 {
    background-color: #aaaaaa;
    color: black;
 }
+
+/* This pulls the button up into the empty space under the title, so it sits closer to the title than to the search bar */
+.random-game {
+   text-align: center;
+   margin: -53px 0 39px;
+}
+
+.random-game-button {
+   background: rgba(24, 24, 24, 0.7);
+   backdrop-filter: blur(2.5px);
+   color: white;
+   border: none;
+   border-radius: 6px;
+   padding: 14px 28px;
+   font-size: 18px;
+   cursor: pointer;
+   transition: background-color 0.3s ease;
+}
+
+.random-game-button:hover {
+   background-color: #252525;
+}
