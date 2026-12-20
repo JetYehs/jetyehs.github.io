@@ -67,10 +67,13 @@ document.addEventListener("DOMContentLoaded", () => {
    if (gameContainer) renderGames(gameContainer).then(window.searchFunction);
 
    // This opens a random game from the Random Game button under the title
-   getById("random-game-button")?.addEventListener("click", async () => {
+   const randomGameButton = getById("random-game-button");
+   randomGameButton?.addEventListener("click", async () => {
       await gamesLoaded;
       location.href = randomGame().link;
    });
+   // This hides the button while there are no games to pick from
+   if (randomGameButton) gamesLoaded.then(() => (randomGameButton.hidden = !games.length)).catch(() => (randomGameButton.hidden = true));
 
    const [audioPlayer, playPauseIcon] = [getById("mySong"), getById("icon")];
    if (audioPlayer && playPauseIcon) {

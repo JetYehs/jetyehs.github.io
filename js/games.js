@@ -28,6 +28,11 @@ const renderGames = async (container) => {
       return;
    }
 
+   if (!games.length) {
+      container.innerHTML = `<p class="no-games">New games are coming soon.</p>`;
+      return;
+   }
+
    games.forEach((game) => {
       const div = document.createElement("div");
       div.className = `column gameDiv ${game.classes}`;

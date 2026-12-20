@@ -24,24 +24,9 @@ The artwork must directly represent the actual gameplay or the main theme of the
 Choose images that are clean and easy to recognize even at a small size. Since the eye should be drawn to the art rather than reading text, high-contrast and vibrant screenshots usually work best.
 
 * **Bad Example:** An image with the game logo or "Play Now" text across the middle.
-<div align=center>
-
-![Bad Example](examples/bad-example.jpg)
-</div>
-
 * **Good Example:** A high-quality screenshot or concept art that captures the vibe of the game without words.
 
-<div align=center>
-
-![Good Example](examples/good-example.jpg)
-</div>
-
 * **GBA Exception:** The GBA cover art from the cartridge, this exception is included becuase the best way to display these games is the original art.
-
-<div align=center>
-
-![Good Example](examples/gba-example.jpg)
-</div>
 
 ## AI Policy
 

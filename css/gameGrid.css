@@ -61,3 +61,12 @@
 .show {
    display: block;
 }
+
+/* This centers the message shown when the game list is empty */
+.row > .no-games {
+   max-width: none;
+   padding: 40px 0;
+   color: white;
+   text-align: center;
+   font-size: 18px;
+}
