@@ -9,81 +9,55 @@
       <link rel="stylesheet" href="/css/style.css" />
       <link rel="stylesheet" href="/css/index.css" />
       <link rel="stylesheet" href="/css/gameGrid.css" />
-      <link rel="stylesheet" href="/css/seasonal.css" />
    </head>
 
    <body>
       <div id="loading-bar"></div>
 
       <div class="wrapper">
-         <div class="sidebar">
-            <h2>Jet Yeh's</h2>
-
-            <ul>
-               <li onclick="location.href = 'index.html'" class="selectedButton"><i class="fa-solid fa-house"></i> Home</li>
-               <li onclick="location.href = '//github.com/dngaa/dngaa.github.io/issues/new?labels=bug&title=Bug%20Report&body=-%20**Describe%20the%20bug**%20A%20clear%20and%20concise%20description%20of%20what%20the%20bug%20is.%0A-%20**To%20Reproduce**%20Steps%20to%20reproduce%20the%20behavior%3A%0A%20%20%201.%20Go%20to%20...%0A%20%20%202.%20Click%20on%20...%0A%20%20%203.%20Scroll%20down%20to%20...%0A%20%20%204.%20See%20error%0A-%20**Expected%20behavior**%20A%20clear%20and%20concise%20description%20of%20what%20you%20expected%20to%20happen.%0A-%20**Screenshots**%20If%20applicable%2C%20add%20screenshots%20to%20help%20explain%20your%20problem.%0A-%20**Environment**%20(please%20complete%20the%20following%20information)%3A%0A%20%20%20-%20OS%3A%20%0A%20%20%20-%20Browser%3A%20%0A%20%20%20-%20Version%3A%20%0A-%20**Additional%20context**%20Add%20any%20other%20context%20about%20the%20problem%20here.'"><i class="fa-solid fa-bug"></i> Bug Report</li>
-               <li onclick="location.href = '//github.com/dngaa/dngaa.github.io/issues/new?labels=game%20request&title=Game%20Request&body=-%20**Game%20Title**%3A%20The%20name%20of%20the%20game%20you%20would%20like%20to%20request.%0A-%20**Description**%3A%20Why%20do%20you%20want%20this%20game%3F%20What%20features%20or%20gameplay%20elements%20are%20important%3F%0A-%20**Source%20Code**%3A%20If%20available%2C%20please%20provide%20a%20link%20to%20the%20original%20game%20source%20code.%0A-%20**Additional%20Notes**%3A%20Any%20extra%20details%20or%20context%20about%20the%20request.'"><i class="fa-solid fa-ghost"></i> Game Request</li>
-               <li onclick="location.href = 'pages/settings.html'"><i class="fa-solid fa-gear"></i> Settings</li>
-               <li id="go-to-top-button"><i class="fa-solid fa-up-long"></i> Top</li>
-            </ul>
-
-            <div class="left-col">
-               <img title="icon" src="/assets/icon.png" width="199px" />
-            </div>
-         </div>
+         <script src="/js/sidebar.js"></script>
 
          <div class="main_content">
-            <div class="alert">
-               <span class="closebtn" onclick="this.parentElement.style.display = 'none'">&times;</span>
-               <span id="random-quote">Loading...</span>
-            </div>
             <div class="info">
                <header>
                   <h1>
                      <div class="title">Jet Yeh's Unblocked Games</div>
                   </h1>
-                  <div class="right-col">
-                     <img title="music_icon" id="icon" src="/assets/play.png" />
-                  </div>
-                  <audio id="mySong">
-                     <source src="/assets/media/beet-juice.mp4" />
-                  </audio>
                </header>
                <br />
             </div>
 
-            <div class="random-game">
-               <button id="random-game-button" class="random-game-button"><i class="fa-solid fa-dice"></i> Random Game</button>
-            </div>
+            <div id="game-lines"></div>
 
-            <ul id="navbar">
-               <div class="search-bar" style="margin-top: -25px">
-                  <input type="text" name="search" value="" autocomplete="off" id="myinput" onkeyup="searchFunction()" placeholder="Search" />
-                  <br />
-               </div>
-               <li class="nav"><button name="all" onclick="switchGame('all')" class="selectedButton selectable">All</button></li>
-               <li class="nav"><button name="new" onclick="switchGame('new')" class="selectButton selectable">New</button></li>
-               <li class="nav"><button name="flash" onclick="switchGame('flash')" class="selectButton selectable">Flash</button></li>
-               <li class="nav"><button name="gba" onclick="switchGame('gba')" class="selectButton selectable">GBA</button></li>
-               <li class="nav"><button name="multi" onclick="switchGame('multi')" class="selectButton selectable">Multiplayer</button></li>
-            </ul>
-
-            <div class="bodyMain">
-               <div class="main">
-                  <div class="row" id="game-container"></div>
-                  <script src="/js/games.js"></script>
-               </div>
-               <div id="progress">
-                  <span id="progress-value"></span>
-               </div>
-            </div>
+            <template id="game-line-template">
+               <section class="line-section">
+                  <div class="line-header"><h2></h2></div>
+                  <div class="game-line">
+                     <div class="game-line-track"></div>
+                     <button class="line-arrow left" type="button" aria-label="Scroll left" hidden><i class="fa-solid fa-chevron-left"></i></button>
+                     <button class="line-arrow right" type="button" aria-label="Scroll right" hidden><i class="fa-solid fa-chevron-right"></i></button>
+                  </div>
+               </section>
+            </template>
          </div>
       </div>
+      <div class="search-dock">
+         <div class="search-floating">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="search-input" autocomplete="off" placeholder="Search games" aria-label="Search games" />
+            <button class="search-close" type="button" aria-label="Close search"><i class="fa-solid fa-xmark"></i></button>
+         </div>
+         <button id="random-game-button" class="random-game-button" type="button" title="Random game" aria-label="Random game" hidden><i class="fa-solid fa-dice"></i></button>
+      </div>
+      <div class="search-overlay"></div>
+      <div class="search-results">
+         <div class="row" id="game-container"></div>
+         <p class="no-games" id="no-results" hidden>No games found.</p>
+      </div>
    </body>
+   <script src="/js/games.js"></script>
    <script src="/js/main.js"></script>
-   <script src="/js/seasonal.js"></script>
-   <script src="/js/disguise.js"></script>
-   <script src="/js/sidebar.js"></script>
    <div id="tsparticles"></div>
    <script src="https://cdn.jsdelivr.net/npm/tsparticles@3.8.1/tsparticles.bundle.min.js"></script>
+   <script src="/js/usual.js"></script>
 </html>

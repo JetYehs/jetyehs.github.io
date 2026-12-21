@@ -1,163 +1,166 @@
-.alert {
-   padding: 20px;
-   background-color: rgb(166, 20, 20, 0.6);
-   backdrop-filter: blur(2.5px);
-   color: white;
-   margin-bottom: 15px;
-   text-align: center;
-}
-
-.alert.controls {
-   background-color: black;
-}
-
-.closebtn {
-   top: 100px;
-   margin-left: 15px;
-   color: white;
-   font-weight: bold;
-   float: right;
-   font-size: 22px;
-   line-height: 20px;
-   cursor: pointer;
-   transition: 0.3s;
-}
-
-.closebtn:hover {
-   color: rgb(48, 48, 48);
-}
-
-#progress {
-   height: 50px;
-   width: 50px;
-   background: conic-gradient(#a61414 var(--scroll-progress, 0%), #3d3d3d var(--scroll-progress, 0%));
-   border-radius: 50%;
-   border: 2px solid #212121;
+/* This floats the search bar at the top, centered in the space beside the sidebar, with the dice button hanging off its right side */
+.search-dock {
    position: fixed;
-   bottom: 20px;
-   right: 20px;
+   top: 14px;
+   left: calc(50% + 100px);
+   z-index: 950;
    display: flex;
    align-items: center;
-   justify-content: center;
-   z-index: 105;
-}
-
-#progress-value {
-   height: 90%;
-   width: 90%;
-   background-color: #212121;
-   border-radius: 50%;
-   display: flex;
-   align-items: center;
-   justify-content: center;
-   font-weight: 600;
-   font-size: 0px;
-}
-
-.right-col {
-   position: fixed;
-   bottom: 0px;
-   left: 230px;
-   z-index: 105;
+   gap: 10px;
+   /* This keeps the bar and the dice clear of the sidebar on narrow windows */
+   max-width: calc(100% - 356px);
+   transform: translateX(-50%);
    transition:
-      left 0.3s ease,
-      bottom 0.3s ease;
-   border-radius: 50%;
-   background-color: #212121;
+      left 0.35s ease,
+      max-width 0.35s ease;
+}
+
+/* While searching, the results cover the whole screen, so the bar slides over to the exact middle of the screen */
+body.search-open .search-dock {
+   left: 50%;
+   max-width: calc(100% - 556px);
+}
+
+/* This is the search bar. It widens when clicked */
+.search-floating {
    display: flex;
+   flex: 0 1 auto;
+   align-items: center;
+   gap: 10px;
+   box-sizing: border-box;
+   width: 340px;
+   min-width: 0;
+   height: 48px;
+   padding: 0 8px 0 18px;
+   border-radius: 999px;
+   transition:
+      width 0.35s ease,
+      background-color 0.3s ease;
+}
+
+body.search-open .search-floating {
+   --glass-tint: var(--glass-selected);
+   width: 640px;
+}
+
+.search-floating i {
+   color: var(--text-color);
+}
+
+.search-floating input {
+   flex: 1;
+   min-width: 0;
+   padding: 0;
+   border: none;
+   outline: none;
+   background: transparent;
+   color: var(--text-selected);
+   font-size: 16px;
+}
+
+.search-floating input::placeholder {
+   color: var(--text-color);
+}
+
+/* This is the button that closes the search, shown only while it's open */
+.search-close {
+   display: none;
+   width: 32px;
+   height: 32px;
+   border: none;
+   border-radius: 50%;
+   background: transparent;
+   color: var(--text-color);
+   font-size: 16px;
+   cursor: pointer;
+}
+
+body.search-open .search-close {
+   display: block;
+}
+
+.search-close:hover {
+   background-color: var(--glass-hover);
+}
+
+/* This covers the page while searching and blurs everything behind the search */
+.search-overlay {
+   position: fixed;
+   inset: 0;
+   z-index: 900;
+   background: rgba(0, 0, 0, 0.35);
+   -webkit-backdrop-filter: blur(10px);
+   backdrop-filter: blur(10px);
+   opacity: 0;
+   visibility: hidden;
+   transition:
+      opacity 0.3s ease,
+      visibility 0.3s;
+}
+
+body.search-open .search-overlay {
+   opacity: 1;
+   visibility: visible;
+}
+
+/* While searching, the home page is frozen in place behind the blur, so the page's own scrollbar scrolls the results */
+body.search-open .main_content {
+   position: fixed;
+   top: var(--frozen-top, 0);
+   left: 0;
+   right: 0;
+}
+
+/* This is the search results, spread across the full width of the screen under the search bar */
+.search-results {
+   display: none;
+   position: relative;
+   z-index: 920;
+   box-sizing: border-box;
+   min-height: 100vh;
+   padding: 84px 20px 40px;
+}
+
+body.search-open .search-results {
+   display: block;
+   animation: search-fade-in 0.3s ease;
+}
+
+@keyframes search-fade-in {
+   from {
+      opacity: 0;
+   }
+}
+
+/* This leaves room for the floating search bar above the title */
+.main_content {
+   padding-top: 60px;
 }
 
 @media (max-width: 768px) {
-   /* This pads the quote bar so its text stays clear of the fixed menu button */
-   .alert {
-      padding-right: 68px;
+   /* On phones the search bar fills the top, to the right of the menu button */
+   .search-dock,
+   body.search-open .search-dock {
+      left: 72px;
+      width: calc(100% - 84px);
+      max-width: none;
+      transform: none;
    }
 
-   .right-col {
-      left: 30px;
-      bottom: -5px;
+   .search-floating,
+   body.search-open .search-floating {
+      flex: 1;
+      width: auto;
    }
-}
 
-#icon {
-   width: 50px;
-   height: auto;
-   cursor: pointer;
-   transition: transform 0.2s ease-in-out;
-}
+   /* On phones the bar can't be centered, so the dice takes its place in the row to the right of the bar */
+   .search-dock .random-game-button {
+      position: static;
+   }
 
-#icon:hover {
-   transform: scale(1.2);
-}
-
-#navbar {
-   list-style-type: none;
-   margin-top: -15px;
-   padding: 0;
-   background: rgb(24, 24, 24, 0.7);
-   backdrop-filter: blur(2.5px);
-   font-size: 0;
-   list-style-type: none;
-   top: 0;
-   z-index: 300;
-}
-
-.nav {
-   display: inline-block;
-}
-
-.selectButton {
-   background: rgba(24, 24, 24, 0);
-   color: white;
-   border: none;
-   display: inline-block;
-   text-align: center;
-   padding: 16px 20px;
-   text-decoration: none;
-   font-size: initial;
-   cursor: pointer;
-   z-index: 300;
-}
-
-.selectButton:hover {
-   border: none;
-   background-color: #252525;
-   color: white;
-}
-
-.selected {
-   background: rgb(158, 158, 158);
-   backdrop-filter: blur(2.5px);
-   color: black;
-   border: none;
-   display: inline-block;
-   padding: 0px 0px;
-   text-decoration: none;
-   font-size: initial;
-   cursor: pointer;
-}
-
-.search-bar {
-   display: inline-block;
-}
-
-input[type="text"] {
-   outline: none;
-   width: 130px;
-   float: top;
-   box-sizing: border-box;
-   border: 2px solid darkgrey;
-   font-size: 16px;
-   background-color: #ccc;
-   background-image: url("https://img.icons8.com/material-outlined/24/000000/search--v1.png");
-   background-position: 10px 10px;
-   background-repeat: no-repeat;
-   padding: 14px 20px 14px 48px;
-   transition: width 0.4s ease-in-out;
-}
-
-input[type="text"]:focus {
-   width: 100%;
+   .search-results {
+      padding: 76px 12px 24px;
+   }
 }
 
 h4 {
@@ -166,42 +169,164 @@ h4 {
    text-align: center;
 }
 
-.selectedButton {
-   background: rgb(158, 158, 158);
-   backdrop-filter: blur(2.5px);
-   color: black;
-   border: none;
-   display: inline-block;
-   text-align: center;
-   padding: 16px 20px;
-   text-decoration: none;
-   font-size: initial;
-   cursor: pointer;
+/* This lets the game rows scroll inside the page instead of stretching it */
+.main_content {
+   min-width: 0;
 }
 
-.selectedButton:hover {
-   background-color: #aaaaaa;
-   color: black;
+/* This is one row of games, like Featured or Action. The first is pulled up into the empty space under the title */
+.line-section {
+   margin: 0 0 34px;
+   color: var(--text-color);
 }
 
-/* This pulls the button up into the empty space under the title, so it sits closer to the title than to the search bar */
-.random-game {
-   text-align: center;
-   margin: -53px 0 39px;
+.line-section:first-child {
+   margin-top: -45px;
 }
 
-.random-game-button {
-   background: rgba(24, 24, 24, 0.7);
-   backdrop-filter: blur(2.5px);
-   color: white;
-   border: none;
+.line-header {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 16px;
+   margin-bottom: 14px;
+   padding: 0 20px;
+}
+
+.game-line {
+   position: relative;
+}
+
+/* This padding gives a zoomed game room to grow without being cut off, and the margin cancels it out */
+.game-line-track {
+   display: flex;
+   gap: 16px;
+   margin: -10px 0;
+   padding: 10px 20px;
+   overflow-x: auto;
+   scrollbar-width: none;
+}
+
+/* This runs the line under the sidebar, so games scrolled to the left pass behind its glass */
+@media (min-width: 769px) {
+   .game-line-track {
+      margin-left: -200px;
+      padding-left: 220px;
+   }
+}
+
+.game-line-track::-webkit-scrollbar {
+   display: none;
+}
+
+.line-game {
+   flex: 0 0 300px;
+}
+
+.line-game img {
+   display: block;
+   width: 100%;
+   aspect-ratio: 3 / 2;
+   object-fit: cover;
    border-radius: 6px;
-   padding: 14px 28px;
-   font-size: 18px;
-   cursor: pointer;
-   transition: background-color 0.3s ease;
 }
 
-.random-game-button:hover {
-   background-color: #252525;
+/* This keeps the arrows out of sight until the cursor is over the line, and always in front of a zoomed game */
+.line-arrow {
+   position: absolute;
+   z-index: 2;
+   top: 10px;
+   bottom: 10px;
+   width: 56px;
+   border: none;
+   background: transparent;
+   color: transparent;
+   font-size: 24px;
+   cursor: pointer;
+   transition:
+      color 0.2s ease,
+      opacity 0.2s ease;
 }
+
+/* This fades an arrow out when there's nothing more to scroll to on its side, instead of making it vanish at once */
+.line-arrow[hidden] {
+   display: block;
+   opacity: 0;
+   pointer-events: none;
+}
+
+.game-line:hover .line-arrow,
+.line-arrow:focus-visible {
+   color: var(--text-color);
+}
+
+/* This is the red glass pill behind the arrow. It comes in from the edge of the screen, so only its inner end is round */
+.line-arrow::before {
+   content: "";
+   position: absolute;
+   top: calc(50% - 60px);
+   width: 72px;
+   height: 120px;
+   border-radius: 0 60px 60px 0;
+   opacity: 0;
+   pointer-events: none;
+   transition: opacity 0.2s ease;
+}
+
+/* This runs the left pill under the sidebar, so the glass looks like it carries on behind it */
+.line-arrow.left::before {
+   left: -200px;
+   width: 272px;
+}
+
+@media (max-width: 768px) {
+   .line-arrow.left::before {
+      left: 0;
+      width: 72px;
+   }
+}
+
+.line-arrow.right::before {
+   right: 0;
+   transform: scaleX(-1);
+}
+
+.game-line:hover .line-arrow::before,
+.line-arrow:focus-visible::before {
+   opacity: 1;
+   pointer-events: auto;
+}
+
+/* This keeps a faded-out arrow from catching clicks meant for the game behind it */
+.game-line .line-arrow[hidden]::before {
+   pointer-events: none;
+}
+
+.line-arrow i {
+   position: relative;
+}
+
+.line-arrow.left {
+   left: 0;
+}
+
+.line-arrow.right {
+   right: 0;
+}
+
+/* This is the round dice button that opens a random game. It sits outside the search bar's width, so the bar stays centered */
+.random-game-button {
+   position: absolute;
+   top: 0;
+   left: calc(100% + 10px);
+   flex: none;
+   width: 48px;
+   height: 48px;
+   padding: 0;
+   border: none;
+   border-radius: 50%;
+   color: var(--text-color);
+   font-size: 20px;
+   cursor: pointer;
+}
+

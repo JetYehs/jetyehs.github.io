@@ -1,6 +1,123 @@
 @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap");
 
+/* This is the color of the title and all the other text */
+:root {
+   --text-color: #aaaaaa;
+   /* These are the two colors of glass, both equally see-through */
+   --glass-dark: rgba(32, 32, 32, 0.6);
+   --glass-red: rgba(150, 0, 0, 0.6);
+   --glass-line: rgba(255, 255, 255, 0.2);
+   /* These are the grey glass states every button and game shares: under the cursor, and picked or pressed */
+   --glass-hover: rgba(110, 110, 110, 0.35);
+   --glass-selected: rgba(140, 140, 140, 0.45);
+   --text-selected: #ececec;
+}
+
+/* This is the frosted glass look, shared by everything that sits in front of the page so it all matches */
+.sidebar,
+.search-floating,
+.random-game-button,
+.sidebar-toggle,
+.line-arrow::before,
+#fullscreen-button,
+.not-found-button,
+.content:hover {
+   --glass-tint: var(--glass-dark);
+   --glass-edge: inset 0 0 0 1px var(--glass-line);
+   background: var(--glass-tint);
+   -webkit-backdrop-filter: blur(6.5px) saturate(1.5);
+   backdrop-filter: blur(6.5px) saturate(1.5);
+   box-shadow:
+      var(--glass-edge),
+      0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* This makes the scrollbar match the glass: a see-through grey bar with the same thin white edge, on a clear track.
+   Browsers can't blur behind a scrollbar, so it uses the glass colors without the blur */
+::-webkit-scrollbar {
+   width: 12px;
+   height: 12px;
+   background: transparent;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+   background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+   background: var(--glass-hover);
+   border: 1px solid var(--glass-line);
+   border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+   background: var(--glass-selected);
+}
+
+/* Firefox doesn't use the rules above, so it gets the same colors its own way */
+@supports not selector(::-webkit-scrollbar) {
+   html {
+      scrollbar-color: var(--glass-hover) transparent;
+   }
+}
+
+/* These reach the edge of the screen, so they only get an outline on the sides that end on the page.
+   That makes the glass look like it carries on off the screen */
+.sidebar {
+   --glass-edge: inset -1px 0 0 var(--glass-line);
+}
+
+.line-arrow::before {
+   --glass-edge: inset -1px 1px 0 var(--glass-line), inset -1px -1px 0 var(--glass-line);
+}
+
+.line-arrow::before {
+   --glass-tint: var(--glass-red);
+}
+
+/* This is how every button and game reacts to the cursor: grey glass that fades in, a little stronger when picked or pressed */
+.random-game-button,
+.sidebar-toggle,
+#fullscreen-button,
+.not-found-button,
+.wrapper .sidebar ul li {
+   transition:
+      background-color 0.3s ease,
+      box-shadow 0.3s ease,
+      color 0.3s ease;
+}
+
+.random-game-button:hover,
+.sidebar-toggle:hover,
+#fullscreen-button:hover,
+.not-found-button:hover,
+.content:hover {
+   --glass-tint: var(--glass-hover);
+}
+
+.random-game-button:active,
+.sidebar-toggle:active,
+#fullscreen-button:active,
+.not-found-button:active,
+.content:active {
+   --glass-tint: var(--glass-selected);
+}
+
+/* The sidebar is already glass, so its buttons only add the grey tint and outline on top */
+.wrapper .sidebar ul li:hover {
+   background-color: var(--glass-hover);
+   box-shadow: inset 0 0 0 1px var(--glass-line);
+}
+
+.wrapper .sidebar ul li.selectedButton,
+.wrapper .sidebar ul li:active {
+   background-color: var(--glass-selected);
+   box-shadow: inset 0 0 0 1px var(--glass-line);
+   color: var(--text-selected);
+}
+
 #tsparticles {
    background: #212121;
    width: 100%;
@@ -21,7 +138,7 @@
 }
 
 body {
-   background-color: #000000;
+   background-color: #212121;
 }
 
 #loading-bar {
@@ -35,19 +152,6 @@ body {
    transition: width 0.2s ease;
 }
 
-.wrapper .sidebar ul li.selectedButton {
-   background: rgb(158, 158, 158);
-   backdrop-filter: blur(2.5px);
-   color: black;
-   border: none;
-   display: inline-block;
-   text-align: center;
-   padding: 16px 20px;
-   text-decoration: none;
-   font-size: initial;
-   cursor: pointer;
-}
-
 .wrapper {
    display: flex;
    height: 100%;
@@ -56,45 +160,32 @@ body {
 }
 
 .wrapper .sidebar h2 {
-   color: #aaaaaa;
+   color: var(--text-color);
    text-transform: uppercase;
    text-align: center;
    margin-bottom: 30px;
 }
 
 .wrapper .sidebar ul li {
-   text-align: center;
-   padding: 15px;
-}
-
-.wrapper .sidebar ul li {
-   color: white;
-   display: block;
-   text-align: center;
+   color: var(--text-color);
+   display: flex;
+   align-items: center;
+   gap: 10px;
    padding: 16px 20px;
    font-size: initial;
    cursor: pointer;
    border: none;
-   transition:
-      background-color 0.3s ease,
-      color 0.3s ease;
+   border-radius: 8px;
 }
 
-.wrapper .sidebar ul li:hover {
-   background-color: #252525;
-   color: white;
-}
-
-.wrapper .sidebar ul li .fas {
-   width: 25px;
-}
-
-.wrapper .sidebar ul li.selectedButton:hover {
-   background-color: #aaaaaa;
-   color: black;
+/* This gives every icon the same width, so the icons and the text each line up in a column */
+.wrapper .sidebar ul li i {
+   width: 20px;
+   text-align: center;
 }
 
 .sidebar {
+   z-index: 10;
    display: flex;
    flex-direction: column;
    justify-content: flex-start;
@@ -102,8 +193,6 @@ body {
    height: 100%;
    position: fixed;
    width: 200px;
-   background: rgba(24, 24, 24, 0.8);
-   backdrop-filter: blur(2.5px);
    padding: 30px 0px;
    box-sizing: border-box;
 }
@@ -131,14 +220,27 @@ body {
    .sidebar {
       z-index: 1000;
       width: 240px;
+      /* This lines the title up with the menu button, which stays in its corner when the menu opens */
+      padding-top: 14px;
       max-width: 80vw;
       overflow-y: auto;
-      background: rgba(24, 24, 24, 0.95);
       transform: translateX(-100%);
       visibility: hidden;
       transition:
          transform 0.3s ease,
          visibility 0.3s;
+   }
+
+   /* This puts the title in the same row as the menu button */
+   .wrapper .sidebar h2 {
+      height: 48px;
+      line-height: 48px;
+      margin-top: 0;
+   }
+
+   /* This slides the menu button the menu's width, the same way the menu slides, so they move together and it ends just outside the menu */
+   body.sidebar-open .sidebar-toggle {
+      transform: translateX(min(240px, 80vw));
    }
 
    body.sidebar-open .sidebar {
@@ -150,21 +252,24 @@ body {
       display: flex;
       align-items: center;
       justify-content: center;
+      /* This sits in the top left corner, lined up with the search bar on the home page, and stays above the open menu */
       position: fixed;
-      top: 12px;
-      right: 12px;
+      top: 14px;
+      left: 12px;
       z-index: 1001;
       width: 48px;
       height: 48px;
       padding: 0;
       border: none;
       border-radius: 50%;
-      background: rgba(24, 24, 24, 0.85);
-      backdrop-filter: blur(2.5px);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-      color: white;
+      color: var(--text-color);
       font-size: 20px;
       cursor: pointer;
+      transition:
+         transform 0.3s ease,
+         background-color 0.3s ease,
+         box-shadow 0.3s ease,
+         color 0.3s ease;
    }
 
    .sidebar-backdrop {
@@ -183,7 +288,8 @@ body {
       pointer-events: auto;
    }
 
-   body.sidebar-open {
+   /* This stops the page scrolling behind the open menu. It's on the page itself so the scrollbar's space stays reserved */
+   html.sidebar-open {
       overflow: hidden;
    }
 
@@ -220,7 +326,7 @@ body {
 }
 
 .title {
-   color: #aaaaaa;
+   color: var(--text-color);
    text-align: center;
    margin-top: 40px;
    padding: 0 15px;
@@ -229,19 +335,14 @@ body {
    overflow-wrap: anywhere;
 }
 
-@media (max-width: 768px) {
-   .title {
-      text-align: center;
-      font-size: 55px;
-      line-height: 1.2;
-   }
+/* This shrinks the title smoothly with the window instead of in steps, so it doesn't jump the games up or down
+   when the window crosses the size where the sidebar hides */
+.wrapper .title {
+   font-size: clamp(44px, 8.5vw, 65px);
 }
 
 @media (max-width: 480px) {
    .title {
-      text-align: center;
-      font-size: 44px;
-      line-height: 1.2;
       padding: 0 10px;
    }
 }
@@ -268,11 +369,6 @@ h1 {
    max-width: 100%;
    height: auto;
 }
-#go-to-top-button {
-   margin-bottom: auto;
-   cursor: pointer;
-}
-
 @media (max-height: 600px) {
    .left-col {
       opacity: 0;

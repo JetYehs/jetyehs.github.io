@@ -1,1 +1,37 @@
-[]
+[
+   {
+      "name": "Case the Bank (ALPHA)",
+      "link": "/pages/player.html?src=/case-the-bank/",
+      "categories": ["new", "action", "shooter"],
+      "img": "assets/cover-art/case-the-bank.jpg",
+      "featured": true
+   },
+   {
+      "name": "2048",
+      "link": "/pages/player.html?src=/2048/",
+      "categories": ["new", "puzzle"],
+      "img": "assets/cover-art/2048.jpg",
+      "featured": false
+   },
+   {
+      "name": "A Dark Room",
+      "link": "/pages/player.html?src=/a-dark-room/",
+      "categories": ["new", "adventure"],
+      "img": "assets/cover-art/a-dark-room.jpg",
+      "featured": false
+   },
+   {
+      "name": "Spelunky Classic HD",
+      "link": "/pages/player.html?src=/spelunky-classic-hd/",
+      "categories": ["new", "adventure", "action", "platformer"],
+      "img": "assets/cover-art/spelunky-classic-hd.jpg",
+      "featured": true
+   },
+   {
+      "name": "Fish Folk: Jumpy",
+      "link": "/pages/player.html?src=/fish-folk-jumpy/player/latest/",
+      "categories": ["new", "action", "shooter", "platformer", "multiplayer"],
+      "img": "assets/cover-art/fish-folk-jumpy.jpg",
+      "featured": true
+   }
+]

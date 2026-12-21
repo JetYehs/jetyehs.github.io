@@ -6,7 +6,7 @@
 To maintain a clean, professional, and consistent look for **Jet Yehs Unblocked Games**, all contributors must follow these strict requirements for game cover art.
 
 ## Technical Specifications
-* **Dimensions:** Exactly `300 x 200` pixels.
+* **Dimensions:** Exactly `600 x 400` pixels. The site shows covers at 300 x 200, so the extra pixels keep them sharp on high-resolution screens like Macs, phones and Chromebooks.
 * **File Format:** `.jpg` (JPEG) only.
 * **Aspect Ratio:** 3:2.
 
@@ -38,6 +38,6 @@ Choose images that are clean and easy to recognize even at a small size. Since t
 
 ## How to Add Assets
 1. Ensure your file is named clearly (e.g., `minecraft.jpg` or `temple-run.jpg`). Capital letters are not allowed use `-` in place of a space.
-2. Verify the dimensions are exactly `300 x 200`.
-3. Place the file in the `/img/cover-art/` directory.
-4. Update the `/js/games.js` file to point to the new asset.
+2. Verify the dimensions are exactly `600 x 400`.
+3. Place the file in the `/assets/cover-art/` directory.
+4. Update the game's `img` in `/data/games.json` to point to the new asset.

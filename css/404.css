@@ -1,91 +1,82 @@
-@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
-
-* {
-   padding: 0;
-   margin: 0;
-   box-sizing: border-box;
-   font-family: "Press Start 2P";
-   color: #ffffff;
-   text-align: center;
-}
-
-body {
-   background-color: #000000;
-}
-
-section.notFound {
+/* This puts the mascot and the text side by side in the middle of the screen, with the text centered on the mascot */
+.not-found {
+   position: relative;
+   z-index: 1;
    display: flex;
-   justify-content: center;
    align-items: center;
-   margin: 0 5%;
-   height: 100vh;
+   justify-content: center;
+   gap: 64px;
+   box-sizing: border-box;
+   min-height: 100vh;
+   padding: 24px;
 }
 
-section.notFound h1 {
-   color: red;
-   font-size: 100px;
-}
-
-section.notFound h2 {
-   font-size: 50px;
-}
-
-section.notFound h1,
-section.notFound h2,
-section.notFound h3 {
-   margin-bottom: 40px;
-}
-
-div.text {
-   height: 50vh;
-}
-
-div.text a {
-   text-decoration: none;
-   margin-right: 20px;
-}
-
-div.text a:hover {
-   color: red;
-   text-decoration: underline;
-}
-
-@media only screen and (max-width: 768px) {
-   section.notFound {
-      flex-direction: column;
-      justify-content: space-around;
-   }
-}
-
-section.notFound div.img img {
-   width: 50%;
-   max-width: 600px;
+.not-found-mascot {
+   width: min(440px, 40vw);
    height: auto;
 }
 
-section.notFound h1 {
-   font-size: 50px;
+.not-found-text {
+   color: var(--text-color);
+   text-align: center;
 }
 
-section.notFound h2 {
-   font-size: 25px;
+.not-found-text h1 {
+   margin: 0;
+   font-size: 120px;
+   font-weight: 800;
+   line-height: 1;
+   color: var(--text-selected);
 }
 
-div.text a:active {
-   color: red;
-   text-decoration: underline;
+.not-found-text h2 {
+   margin: 12px 0 0;
+   font-size: 28px;
+   font-weight: 600;
 }
 
-@media only screen and (max-width: 768px) {
-   section.notFound div.img img {
-      width: 70%;
-      max-width: 300px;
+.not-found-text p {
+   margin: 32px 0 16px;
+   font-size: 18px;
+}
+
+.not-found-buttons {
+   display: flex;
+   justify-content: center;
+   gap: 12px;
+}
+
+/* These are glass pills, like the search bar */
+.not-found-button {
+   min-width: 96px;
+   padding: 12px 24px;
+   border-radius: 999px;
+   color: var(--text-color);
+   font-size: 16px;
+   font-weight: 600;
+   text-decoration: none;
+}
+
+.not-found-button:hover {
+   color: var(--text-selected);
+}
+
+/* On phones the mascot sits above the text */
+@media (max-width: 768px) {
+   .not-found {
+      flex-direction: column;
+      gap: 32px;
    }
-}
 
-@media only screen and (max-width: 480px) {
-   section.notFound div.img img {
-      width: 90%;
-      max-width: 200px;
+   .not-found-mascot {
+      width: min(260px, 65vw);
+   }
+
+   .not-found-text h1 {
+      font-size: 88px;
+   }
+
+   .not-found-text h2 {
+      font-size: 22px;
    }
 }

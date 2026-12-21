@@ -27,10 +27,15 @@
    padding: 0 20px;
 }
 
+/* This fades the glass box in and out behind a game in the grid */
 .content {
-   color: white;
+   color: var(--text-color);
    padding: 5px;
    border-radius: 5px;
+   transition:
+      background-color 0.3s ease,
+      box-shadow 0.3s ease,
+      backdrop-filter 0.3s ease;
 }
 
 .content img {
@@ -48,25 +53,42 @@
    word-break: break-word;
 }
 
-.content:hover {
-   background: rgba(59, 59, 59, 0.3);
-   backdrop-filter: blur(2px);
+/* This zooms the cover art in when the cursor is over a game in a game row.
+   The cover is drawn at its zoomed size and shrunk at rest, so zooming never stretches it and the corners stay smooth.
+   The margins cancel out the extra size, so it takes up the same space as before. */
+.line-game img {
+   width: 106%;
+   max-width: none;
+   margin: -2% -3%;
+   transform: scale(calc(1 / 1.06));
+   transition: transform 0.25s ease;
 }
 
-.content:active {
-   background: rgba(92, 92, 92, 0.3);
-   backdrop-filter: blur(2px);
+@media (hover: hover) {
+   .line-game:hover img {
+      position: relative;
+      z-index: 1;
+      transform: none;
+   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+   .line-game img {
+      transition: none;
+   }
+}
+
 
 .show {
    display: block;
 }
 
-/* This centers the message shown when the game list is empty */
-.row > .no-games {
+/* This centers the messages shown when the list is empty or a search finds nothing */
+.row > .no-games,
+.no-games {
    max-width: none;
    padding: 40px 0;
-   color: white;
+   color: var(--text-color);
    text-align: center;
    font-size: 18px;
 }

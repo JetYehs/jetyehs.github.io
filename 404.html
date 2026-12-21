@@ -6,25 +6,28 @@
       <meta name="robots" content="noindex" />
       <title>Jet Yeh's | 404</title>
       <link rel="icon" href="/assets/favicon-32x32.png" />
-      <link rel="stylesheet" href="/css/404.css" />
       <link rel="stylesheet" href="/css/style.css" />
+      <link rel="stylesheet" href="/css/404.css" />
    </head>
    <body>
-      <section class="notFound">
-         <div class="img">
-            <img style="width: 600px" src="/assets/404.png" alt="icon" />
-         </div>
-         <div class="text">
+      <main class="not-found">
+         <img class="not-found-mascot" src="/assets/icon.png" alt="Jet Yeh's mascot" />
+         <script>
+            // In December the mascot wears a Christmas hat
+            if (new Date().getMonth() === 11) document.currentScript.previousElementSibling.src = "/assets/icon-christmas.png";
+         </script>
+         <div class="not-found-text">
             <h1>404</h1>
-            <h2>PAGE NOT FOUND</h2>
-            <h3>BACK TO HOME?</h3>
-            <a href="/" class="yes">YES</a>
-            <a href="https://www.youtube.com/watch?v=5SZYz7lZRRI">NO</a>
+            <h2>Page not found</h2>
+            <p>Back to home?</p>
+            <div class="not-found-buttons">
+               <a class="not-found-button" href="/">Yes</a>
+               <a class="not-found-button" href="https://www.youtube.com/watch?v=5SZYz7lZRRI">No</a>
+            </div>
          </div>
-      </section>
+      </main>
+      <div id="tsparticles"></div>
+      <script src="https://cdn.jsdelivr.net/npm/tsparticles@3.8.1/tsparticles.bundle.min.js"></script>
+      <script src="/js/usual.js"></script>
    </body>
-   <script src="/js/disguise.js"></script>
-   <script src="/js/seasonal.js"></script>
-   <div id="tsparticles"></div>
-   <script src="https://cdn.jsdelivr.net/npm/tsparticles@3.8.1/tsparticles.bundle.min.js"></script>
 </html>
