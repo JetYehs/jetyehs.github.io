@@ -1,12 +1,5 @@
 [
-   {
-      "name": "Case the Bank (ALPHA)",
-      "link": "/pages/player.html?src=/case-the-bank/",
-      "categories": ["new", "action", "shooter"],
-      "img": "assets/cover-art/case-the-bank.jpg",
-      "featured": true
-   },
-   {
+  {
       "name": "2048",
       "link": "/pages/player.html?src=/2048/",
       "categories": ["new", "puzzle"],
