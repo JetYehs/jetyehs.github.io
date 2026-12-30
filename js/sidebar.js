@@ -5,8 +5,11 @@
  * <script src="/js/sidebar.js"></script>
  */
 
-// This is the mascot. In December he wears a Christmas hat
-const mascot = new Date().getMonth() === 11 ? "/assets/icon-christmas.png" : "/assets/icon.png";
+// In December the mascot wears a Christmas hat and the buttons get a little snow on top
+const isChristmas = new Date().getMonth() === 11;
+const mascot = isChristmas ? "/assets/icon-christmas.png" : "/assets/icon.png";
+document.documentElement.classList.toggle("christmas", isChristmas);
+if (isChristmas) document.head.append(Object.assign(document.createElement("script"), { src: "/js/snow.js" }));
 
 document.currentScript.insertAdjacentHTML(
    "beforebegin",

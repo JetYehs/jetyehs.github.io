@@ -13,8 +13,12 @@
       <main class="not-found">
          <img class="not-found-mascot" src="/assets/icon.png" alt="Jet Yeh's mascot" />
          <script>
-            // In December the mascot wears a Christmas hat
-            if (new Date().getMonth() === 11) document.currentScript.previousElementSibling.src = "/assets/icon-christmas.png";
+            // In December the mascot wears a Christmas hat and the buttons get a little snow on top
+            if (new Date().getMonth() === 11) {
+               document.currentScript.previousElementSibling.src = "/assets/icon-christmas.png";
+               document.documentElement.classList.add("christmas");
+               document.head.append(Object.assign(document.createElement("script"), { src: "/js/snow.js" }));
+            }
          </script>
          <div class="not-found-text">
             <h1>404</h1>

@@ -376,3 +376,42 @@ h1 {
       pointer-events: none;
    }
 }
+
+/* In December a little snow settles on the outlined glass and on the game covers in the rows: the search bar, the round buttons,
+   the picked sidebar button and the games on the home page. The search results stay clear.
+   js/snow.js draws each line of snow to follow the outline, with random thickness along it, and this shows it.
+   The picture reaches 8px past the element on every side, so the snow can sit above the outline */
+html.christmas :is(.search-floating, .not-found-button, .wrapper .sidebar ul li.selectedButton, .line-game) {
+   position: relative;
+}
+
+html.christmas :is(.search-floating, .random-game-button, .sidebar-toggle, #fullscreen-button, .not-found-button, .wrapper .sidebar ul li.selectedButton, .line-game)::after {
+   content: "";
+   position: absolute;
+   inset: -8px;
+   pointer-events: none;
+   background: var(--snow-img, none) no-repeat;
+   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
+
+/* After the snow breaks, js/snow.js draws new snow and this fades it slowly back in */
+html.christmas .snow-regrow::after {
+   animation: snow-regrow 5s ease-in both;
+}
+
+@keyframes snow-regrow {
+   from {
+      opacity: 0;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   html.christmas .snow-regrow::after {
+      animation: none;
+   }
+}
+
+/* A game's snow sits in front of its cover. js/snow.js breaks it when the cursor makes the cover grow */
+html.christmas .line-game::after {
+   z-index: 2;
+}
