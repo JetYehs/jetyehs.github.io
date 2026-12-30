@@ -26,5 +26,12 @@
       "categories": ["new", "action", "shooter", "platformer", "multiplayer"],
       "img": "assets/cover-art/fish-folk-jumpy.jpg",
       "featured": true
+   },
+   {
+      "name": "Emberwing",
+      "link": "/pages/player.html?src=/emberwing/",
+      "categories": ["new", "action"],
+      "img": "assets/cover-art/emberwing.jpg",
+      "featured": false
    }
 ]

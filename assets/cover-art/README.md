@@ -12,21 +12,19 @@ To maintain a clean, professional, and consistent look for **Jet Yehs Unblocked 
 
 ## Content Requirements
 
-### 1. No Text on Art
-The game title is already displayed in the website UI directly beneath the image. To avoid redundancy and visual clutter, **cover art images MUST NOT contain any text.** 
+### 1. Text Is Allowed
+Cover art may contain text, such as the game's title or logo. Keep it easy to read at the 300 x 200 size the site shows covers at.
 
- - **Exception: Retro Cartridge Art** > This exception is granted for games originally released on handheld consoles (e.g., **GameBoy Advance**). For these titles, using the **original cartridge label art** is encouraged to maintain authenticity. In these cases, the game title appearing on the sticker is acceptable. Art for these games can be found at https://gamefaqs.gamespot.com/
+ - **Retro Cartridge Art:** For games originally released on handheld consoles (e.g., **GameBoy Advance**), using the **original cartridge label art** is encouraged to maintain authenticity. Art for these games can be found at https://gamefaqs.gamespot.com/
 
 ### 2. Accurate Representation
 The artwork must directly represent the actual gameplay or the main theme of the game. Avoid using "clickbait" images or unrelated generic art.
 
 ### 3. Visual Focus
-Choose images that are clean and easy to recognize even at a small size. Since the eye should be drawn to the art rather than reading text, high-contrast and vibrant screenshots usually work best.
+Choose images that are clean and easy to recognize even at a small size. High-contrast and vibrant screenshots usually work best.
 
-* **Bad Example:** An image with the game logo or "Play Now" text across the middle.
-* **Good Example:** A high-quality screenshot or concept art that captures the vibe of the game without words.
-
-* **GBA Exception:** The GBA cover art from the cartridge, this exception is included becuase the best way to display these games is the original art.
+* **Bad Example:** An image covered in "Play Now" or "Free Game" text, or small text that can't be read at thumbnail size.
+* **Good Example:** A high-quality screenshot or concept art that captures the vibe of the game, with the title or logo if you like.
 
 ## AI Policy
 
